@@ -2419,10 +2419,10 @@ body {
 }
 
 .navbar {
-  background: rgba(36, 38, 40, 0.68);
+  background: rgba(36, 38, 40, 0.18);
   border-color: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
 }
 
 .navbar-list {
@@ -2449,6 +2449,9 @@ button:focus-visible {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+    padding: 10px 6px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.16);
   }
 
   .navbar::-webkit-scrollbar {
@@ -2459,12 +2462,21 @@ button:focus-visible {
     justify-content: flex-start;
     width: max-content;
     min-width: 100%;
-    gap: 6px;
-    padding-inline: 8px;
+    gap: 4px;
+    padding-inline: 4px;
   }
 
   .navbar-link {
-    padding-inline: 4px;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 14px;
+    color: var(--white-2);
+    font-size: 16px;
+    font-weight: var(--fw-600);
+    transition:
+      color var(--transition-1),
+      background-color var(--transition-1),
+      box-shadow var(--transition-1);
   }
 
   .navbar-link.active {
