@@ -178,6 +178,18 @@ body {
   background: var(--smoky-black);
 }
 
+.show-more-btn {
+  margin: 5px 0;
+  color: var(--light-gray);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+  transition: color 0.25s ease;
+}
+
+.show-more-btn:hover {
+  color: var(--vegas-gold);
+}
+
 
 /*-----------------------------------*\
   #REUSED STYLE
@@ -978,6 +990,37 @@ main {
   color: var(--light-gray);
   font-weight: var(--fw-300);
   line-height: 1.6;
+}
+
+.nested-timeline {
+  max-height: 0;
+  margin-top: 10px;
+  padding-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.nested-timeline.visible {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.nested-timeline div {
+  margin-bottom: 10px;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+}
+
+.nested-timeline strong {
+  color: var(--white-2);
+  font-weight: var(--fw-400);
+}
+
+.nested-timeline a {
+  display: inline;
 }
 
 /**
@@ -2003,13 +2046,19 @@ ion-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Fluid typography */
-    font-size: clamp(10px, 1.5vw, 14px);
+    font-family: var(--ff-poppins);
+    font-size: var(--fs-6);
+    font-weight: var(--fw-400);
     /* Allow line breaks only at whitespace */
     white-space: pre-wrap; /* Changed from nowrap to pre-wrap */
     word-break: keep-all; /* Prevent word breaks */
     overflow-wrap: normal; /* Prevent word wrapping */
-    min-height: 44px;
+    min-height: 56px;
+  }
+
+  .filter-item button > span {
+    width: 100%;
+    text-align: center;
   }
 
   .filter-item button:hover {

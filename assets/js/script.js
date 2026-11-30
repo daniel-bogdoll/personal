@@ -36,11 +36,11 @@ for (const group of filterGroups) {
 
   const setFilter = (control) => {
     const selectedValue = (
-      control.dataset.filterValue || control.innerText
+      control.dataset.filterValue || control.textContent
     ).trim().toLowerCase();
 
     if (selectValue) {
-      selectValue.innerText = control.innerText.trim();
+      selectValue.textContent = control.textContent.trim();
     }
 
     filterFunc(selectedValue);
@@ -48,7 +48,7 @@ for (const group of filterGroups) {
     for (const button of filterButtons) {
       button.classList.toggle(
         "active",
-        (button.dataset.filterValue || button.innerText).trim().toLowerCase() ===
+        (button.dataset.filterValue || button.textContent).trim().toLowerCase() ===
           selectedValue,
       );
     }
@@ -74,6 +74,21 @@ for (const group of filterGroups) {
       setFilter(this);
     });
   }
+}
+
+const thesesToggle = document.querySelector("[data-theses-toggle]");
+const thesesContent = document.querySelector("[data-theses-content]");
+
+if (thesesToggle && thesesContent) {
+  thesesToggle.addEventListener("click", function () {
+    const isExpanded = this.getAttribute("aria-expanded") === "true";
+
+    this.setAttribute("aria-expanded", String(!isExpanded));
+    this.textContent = isExpanded ? "Show Theses ▼" : "Hide Theses ▲";
+    thesesContent.classList.toggle("visible", !isExpanded);
+    thesesContent.setAttribute("aria-hidden", String(isExpanded));
+    thesesContent.inert = isExpanded;
+  });
 }
 
 
