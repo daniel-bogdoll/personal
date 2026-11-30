@@ -15,62 +15,65 @@ const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 // sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
 
 
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
+// Section-scoped filters
+const filterGroups = document.querySelectorAll("[data-filter-group]");
 
-select.addEventListener("click", function () { elementToggleFunc(this); });
+for (const group of filterGroups) {
+  const select = group.querySelector("[data-select]");
+  const selectValue = group.querySelector("[data-selecct-value]");
+  const filterButtons = group.querySelectorAll("[data-filter-btn]");
+  const selectItems = group.querySelectorAll("[data-select-item]");
+  const filterItems = group.querySelectorAll("[data-filter-item]");
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
+  const filterFunc = (selectedValue) => {
+    for (const item of filterItems) {
+      item.classList.toggle(
+        "active",
+        selectedValue === "all" || selectedValue === item.dataset.category,
+      );
+    }
+  };
 
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
+  const setFilter = (control) => {
+    const selectedValue = (
+      control.dataset.filterValue || control.innerText
+    ).trim().toLowerCase();
 
-  });
-}
-
-// filter variables
-const filterItems = document.querySelectorAll(".portfolio [data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all publications") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
+    if (selectValue) {
+      selectValue.innerText = control.innerText.trim();
     }
 
-  }
-
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
     filterFunc(selectedValue);
 
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
+    for (const button of filterButtons) {
+      button.classList.toggle(
+        "active",
+        (button.dataset.filterValue || button.innerText).trim().toLowerCase() ===
+          selectedValue,
+      );
+    }
+  };
 
-  });
+  if (select) {
+    select.addEventListener("click", function () {
+      elementToggleFunc(this);
+    });
+  }
 
+  for (const item of selectItems) {
+    item.addEventListener("click", function () {
+      setFilter(this);
+      if (select) {
+        elementToggleFunc(select);
+      }
+    });
+  }
+
+  for (const button of filterButtons) {
+    button.addEventListener("click", function () {
+      setFilter(this);
+    });
+  }
 }
 
 
