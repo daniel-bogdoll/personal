@@ -871,9 +871,9 @@ main {
   justify-content: flex-start;
   align-items: flex-start;
   gap: 35px;
-  margin: 0 -15px;
-  padding: 25px;
-  padding-bottom: 25px;
+  margin: 0 -8px;
+  padding-block: 25px;
+  padding-inline: 23px;
   overflow-x: auto;
   scroll-behavior: smooth;
   overscroll-behavior-inline: contain;
@@ -1205,6 +1205,37 @@ main {
   color: var(--light-gray-70);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
+}
+
+.student-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.student-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--jet);
+  border-radius: 6px;
+  color: var(--light-gray);
+  transition: var(--transition-1);
+}
+
+.student-linkedin:not([href]) {
+  display: none;
+}
+
+.student-linkedin:hover {
+  background: var(--onyx);
+  color: var(--white-1);
+}
+
+.student-linkedin ion-icon {
+  font-size: 16px;
 }
 
 .project-category {
@@ -1741,9 +1772,10 @@ ion-icon {
 
   .clients-list {
     gap: 50px;
-    margin: 0 -30px;
-    padding: 45px;
-    scroll-padding-inline: 45px;
+    margin: 0 -15px;
+    padding-block: 45px;
+    padding-inline: 30px;
+    scroll-padding-inline: 30px;
   }
 
   .clients-item {
@@ -2310,7 +2342,7 @@ body {
 }
 
 .about-text {
-  max-width: 68ch;
+  max-width: none;
 }
 
 .navbar {
@@ -2391,7 +2423,7 @@ button:focus-visible {
     bottom: auto;
     left: auto;
     width: fit-content;
-    margin: 0 0 16px auto;
+    margin: 0 auto 16px 0;
     border: 1px solid hsla(0, 0%, 100%, 0.08);
     border-radius: 14px;
     box-shadow: var(--shadow-1);
