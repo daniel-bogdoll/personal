@@ -8,6 +8,7 @@
       name="description"
       content="Daniel Bogdoll is a Senior Machine Learning Engineer at Rommelag Digital, developing data-driven innovations for Pharma 4.0. He holds a PhD in Computer Science with a specialization in anomaly detection for autonomous driving. Combining core expertise in Machine Learning, Deep Learning, and Artificial Intelligence with his background in entrepreneurship, he shapes tomorrow's technology."
     />
+    <link rel="canonical" href="https://danielbogdoll.com/" />
     <title>Daniel Bogdoll - Shaping Tomorrow's Technology</title>
 
     <!--https://ogp.me/-->
@@ -24,7 +25,7 @@
     <meta property="profile:first_name" content="Daniel" />
     <meta property="profile:last_name" content="Bogdoll" />
     <meta property="profile:gender" content="male" />
-    <meta property="og:url" content="https://danielbogdoll.com" />
+    <meta property="og:url" content="https://danielbogdoll.com/" />
     <meta
       property="og:image"
       content="https://danielbogdoll.com/assets/images/og_danielbogdoll.jpg"
@@ -35,6 +36,10 @@
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://danielbogdoll.com/"
+        },
         "familyName": "Bogdoll",
         "givenName": "Daniel",
         "name": "Daniel Bogdoll",
@@ -102,7 +107,7 @@
             ]
           }
         ],
-        "image": "assets/images/daniel.png",
+        "image": "https://danielbogdoll.com/assets/images/daniel_tall.jpg",
         "gender": "https://schema.org/Male",
         "email": "daniel.bogdoll@rwth-aachen.de",
         "worksFor": [
@@ -116,7 +121,7 @@
           }
         ],
         "jobTitle": "Senior Machine Learning Engineer",
-        "url": "https://www.danielbogdoll.com",
+        "url": "https://danielbogdoll.com/",
         "sameAs": [
           "https://x.com/bogdolldaniel",
           "https://www.linkedin.com/in/danielbogdoll/",
@@ -305,24 +310,29 @@
         <nav class="navbar">
           <ul class="navbar-list">
             <li class="navbar-item">
-              <button class="navbar-link active" data-nav-link>About</button>
+              <a class="navbar-link active" href="#about" data-nav-link aria-current="location">About</a>
             </li>
 
             <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Resume</button>
+              <a class="navbar-link" href="#resume" data-nav-link>Resume</a>
             </li>
 
             <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Activities</button>
+              <a class="navbar-link" href="#students" data-nav-link>Students</a>
             </li>
 
             <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Publications</button>
+              <a class="navbar-link" href="#activities" data-nav-link>Activities</a>
             </li>
 
             <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Projects</button>
+              <a class="navbar-link" href="#publications" data-nav-link>Publications</a>
             </li>
+
+            <li class="navbar-item">
+              <a class="navbar-link" href="#projects" data-nav-link>Projects</a>
+            </li>
+
           </ul>
         </nav>
 
@@ -330,7 +340,7 @@
         - #ABOUT
       -->
 
-        <article class="about active" data-page="about">
+        <article class="about" id="about" data-page="about">
           <header>
             <h2 class="h2 article-title">About</h2>
           </header>
@@ -603,7 +613,7 @@
         - #RESUME
       -->
 
-        <article class="resume" data-page="resume">
+        <article class="resume" id="resume" data-page="resume">
           <header>
             <h2 class="h2 article-title">Resume</h2>
           </header>
@@ -665,53 +675,68 @@
                   focus was first on mechanical systems and shifted towards
                   machine learning and entrepreneurship later on.
                 </p>
-                <br />
-                <button
-                  onclick="toggleTheses()"
-                  class="show-more-btn"
-                  id="thesesButton"
-                >
-                  Show Theses ▼
-                </button>
-                <div class="nested-timeline" id="thesesSection">
-                  <div>
-                    Master Thesis •
-                    <a
-                      href="https://www.time.rwth-aachen.de/cms/~dyqr/time/?lidx=1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >RWTH TIME</a
-                    ><br />
-                    <strong
-                      >Conception, Design and Implementation of a Web-based
-                      Multi-sided Ride-sharing Platform</strong
-                    >
-                  </div>
-                  <div>
-                    Bachelor Thesis •
-                    <a
-                      href="https://www.ika.rwth-aachen.de/en/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >RWTH IKA</a
-                    ><br />
-                    <strong>Path Planning for Automated Valet Parking</strong>
-                  </div>
-                  <div>
-                    Project Thesis •
-                    <a
-                      href="https://www.ipt.fraunhofer.de/en.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Fraunhofer IPT</a
-                    ><br />
-                    <strong
-                      >Development, Construction and Realisation of a Laboratory
-                      Prototype for High Precision Wavefront Based Alignment of
-                      Micro-optical Systems</strong
-                    >
-                  </div>
-                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="timeline">
+            <div class="title-wrapper">
+              <div class="icon-box">
+                <ion-icon name="school-outline"></ion-icon>
+              </div>
+
+              <h3 class="h3">Theses</h3>
+            </div>
+
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">Master Thesis</h4>
+                <h5 class="h5 timeline-item-title">
+                  <a
+                    href="https://www.time.rwth-aachen.de/cms/~dyqr/time/?lidx=1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >RWTH TIME</a
+                  >
+                </h5>
+                <span>2019</span>
+                <p class="timeline-text">
+                  Conception, Design and Implementation of a Web-based
+                  Multi-sided Ride-sharing Platform
+                </p>
+              </li>
+
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">Bachelor Thesis</h4>
+                <h5 class="h5 timeline-item-title">
+                  <a
+                    href="https://www.ika.rwth-aachen.de/en/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >RWTH IKA</a
+                  >
+                </h5>
+                <span>2016</span>
+                <p class="timeline-text">
+                  Path Planning for Automated Valet Parking
+                </p>
+              </li>
+
+              <li class="timeline-item">
+                <h4 class="h4 timeline-item-title">Project Thesis</h4>
+                <h5 class="h5 timeline-item-title">
+                  <a
+                    href="https://www.ipt.fraunhofer.de/en.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Fraunhofer IPT</a
+                  >
+                </h5>
+                <p class="timeline-text">
+                  Development, Construction and Realisation of a Laboratory
+                  Prototype for High Precision Wavefront Based Alignment of
+                  Micro-optical Systems
+                </p>
               </li>
             </ol>
           </section>
@@ -1507,13 +1532,422 @@
               </li>
             </ol>
           </section>
+
+        </article>
+
+        <!--
+        - #STUDENTS
+      -->
+
+        <article class="students" id="students" data-page="students">
+          <header>
+            <h2 class="h2 article-title">Students</h2>
+          </header>
+
+          <section class="service">
+            <h3 class="h3 service-title">Supervised theses</h3>
+            <ul class="project-list student-project-list">
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000170314"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/ollick.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Camera-based Anomaly Detection with Generative World Models
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Bachelor Thesis • Noël Ollick • 2024
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000168153"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/ma_yitian.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    3D Voxel Reconstruction and World Model for Autonomous
+                    Driving
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Master Thesis • Yitian Yang • 2023
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000167624"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/lukas_ba.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Benchmarking Anomaly Detection on Camera and Lidar Data with
+                    3D Voxel Representation
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Bachelor Thesis • Lukas Namgyu Rößler • 2023
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img
+                    src="./assets/images/yang.jpg"
+                    alt="AI generated cover image"
+                    loading="lazy"
+                    width="600px"
+                    height="451px"
+                  />
+                </figure>
+
+                <h3 class="project-title">
+                  Anomaly Detection with World Models for Autonomous Driving
+                </h3>
+                <p class="project-subtitle">
+                  Supervised Master Thesis • Yang Zheng • 2023
+                </p>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="shared mobility"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000163446"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/sustainable.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Sustainability of Autonomous Vehicles: An Agent-based
+                    Simulation of the Private Passenger Sector
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Master Thesis • Louis Karsch • 2023
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000161266"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/modelcontra.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Anomaly Detection with Model Contradictions for Autonomous
+                    Driving
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Bachelor Thesis • Vincent Geppert • 2023
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="scenario handling"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000159930"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/rlrules.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Reinforcement Learning for Controlled Traffic Rule
+                    Exceptions
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Master Thesis • Jing Qin • 2023
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000154302"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/klaus.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Anomaly Detection in the Latent Space of VAEs
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Bachelor Thesis • Simon Klaus • 2022
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000148848"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/schilling.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Anomaly Detection in 3D Space for Autonomous Driving
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Master Thesis • Marcus Schilling • 2022
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="anomaly detection"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000147668"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/sartoris.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Anomaly Detection in Lidar Data by Combining Supervised and
+                    Self-Supervised Methods
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Bachelor Thesis • Finn Sartoris • 2022
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="scenario generation"
+              >
+                <a
+                  href="https://publikationen.bibliothek.kit.edu/1000144811"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <figure class="project-img">
+                    <div class="project-item-icon-box">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </div>
+
+                    <img
+                      src="./assets/images/ontology.jpg"
+                      alt="AI generated cover image"
+                      loading="lazy"
+                      width="600px"
+                      height="451px"
+                    />
+                  </figure>
+
+                  <h3 class="project-title">
+                    Ontology-based Corner Case Scenario Simulation for
+                    Autonomous Driving
+                  </h3>
+                  <p class="project-subtitle">
+                    Supervised Bachelor Thesis • Stefani Guneshka • 2022
+                  </p>
+                </a>
+              </li>
+
+              <li
+                class="project-item active"
+                data-filter-item
+                data-category="shared mobility"
+              >
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img
+                    src="./assets/images/ba_torben.jpg"
+                    alt="AI generated cover image"
+                    loading="lazy"
+                    width="600px"
+                    height="451px"
+                  />
+                </figure>
+
+                <h3 class="project-title">
+                  Automated End-to-End Tests and Continuous Integration for the
+                  Cross-Plattform App of SAYM Mobility GmbH
+                </h3>
+                <p class="project-subtitle">
+                  Supervised Bachelor Thesis • Torben Flatemersch • 2020
+                </p>
+              </li>
+
+            </ul>
+          </section>
         </article>
 
         <!--
         - #ACTIVITIES
       -->
 
-        <article class="activities" data-page="activities">
+        <article class="activities" id="activities" data-page="activities">
           <header>
             <h2 class="h2 article-title">Activities</h2>
           </header>
@@ -1976,7 +2410,7 @@
         - Stable Diffusion: https://huggingface.co/spaces/stabilityai/stable-diffusion
       -->
 
-        <article class="portfolio" data-page="publications">
+        <article class="portfolio" id="publications" data-page="publications">
           <header>
             <h2 class="h2 article-title">Publications</h2>
           </header>
@@ -2427,38 +2861,7 @@
                 </a>
               </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000170314"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
 
-                    <img
-                      src="./assets/images/ollick.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">
-                    Camera-based Anomaly Detection with Generative World Models
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Bachelor Thesis • Noël Ollick • 2024
-                  </p>
-                </a>
-              </li>
 
               <li
                 class="project-item active"
@@ -2566,134 +2969,13 @@
         - #PUBLICATIONS - 2023
       -->
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000168153"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
 
-                    <img
-                      src="./assets/images/ma_yitian.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
 
-                  <h3 class="project-title">
-                    3D Voxel Reconstruction and World Model for Autonomous
-                    Driving
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Master Thesis • Yitian Yang • 2023
-                  </p>
-                </a>
-              </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000167624"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
 
-                    <img
-                      src="./assets/images/lukas_ba.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
 
-                  <h3 class="project-title">
-                    Benchmarking Anomaly Detection on Camera and Lidar Data with
-                    3D Voxel Representation
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Bachelor Thesis • Lukas Namgyu Rößler • 2023
-                  </p>
-                </a>
-              </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
 
-                  <img
-                    src="./assets/images/yang.jpg"
-                    alt="AI generated cover image"
-                    loading="lazy"
-                    width="600px"
-                    height="451px"
-                  />
-                </figure>
-
-                <h3 class="project-title">
-                  Anomaly Detection with World Models for Autonomous Driving
-                </h3>
-                <p class="project-subtitle">
-                  Supervised Master Thesis • Yang Zheng • 2023
-                </p>
-              </li>
-
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="shared mobility"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000163446"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-
-                    <img
-                      src="./assets/images/sustainable.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">
-                    Sustainability of Autonomous Vehicles: An Agent-based
-                    Simulation of the Private Passenger Sector
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Master Thesis • Louis Karsch • 2023
-                  </p>
-                </a>
-              </li>
 
               <li
                 class="project-item active"
@@ -2800,73 +3082,9 @@
                 </a>
               </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000161266"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
 
-                    <img
-                      src="./assets/images/modelcontra.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
 
-                  <h3 class="project-title">
-                    Anomaly Detection with Model Contradictions for Autonomous
-                    Driving
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Bachelor Thesis • Vincent Geppert • 2023
-                  </p>
-                </a>
-              </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="scenario handling"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000159930"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-
-                    <img
-                      src="./assets/images/rlrules.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">
-                    Reinforcement Learning for Controlled Traffic Rule
-                    Exceptions
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Master Thesis • Jing Qin • 2023
-                  </p>
-                </a>
-              </li>
 
               <li
                 class="project-item active"
@@ -2975,38 +3193,7 @@
         - #PUBLICATIONS - 2022
       -->
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000154302"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
 
-                    <img
-                      src="./assets/images/klaus.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">
-                    Anomaly Detection in the Latent Space of VAEs
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Bachelor Thesis • Simon Klaus • 2022
-                  </p>
-                </a>
-              </li>
 
               <li
                 class="project-item active"
@@ -3143,72 +3330,9 @@
                 </a>
               </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000148848"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
 
-                    <img
-                      src="./assets/images/schilling.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
 
-                  <h3 class="project-title">
-                    Anomaly Detection in 3D Space for Autonomous Driving
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Master Thesis • Marcus Schilling • 2022
-                  </p>
-                </a>
-              </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="anomaly detection"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000147668"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
-
-                    <img
-                      src="./assets/images/sartoris.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">
-                    Anomaly Detection in Lidar Data by Combining Supervised and
-                    Self-Supervised Methods
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Bachelor Thesis • Finn Sartoris • 2022
-                  </p>
-                </a>
-              </li>
 
               <li
                 class="project-item active"
@@ -3418,39 +3542,7 @@
                 </a>
               </li>
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="scenario generation"
-              >
-                <a
-                  href="https://publikationen.bibliothek.kit.edu/1000144811"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <figure class="project-img">
-                    <div class="project-item-icon-box">
-                      <ion-icon name="eye-outline"></ion-icon>
-                    </div>
 
-                    <img
-                      src="./assets/images/ontology.jpg"
-                      alt="AI generated cover image"
-                      loading="lazy"
-                      width="600px"
-                      height="451px"
-                    />
-                  </figure>
-
-                  <h3 class="project-title">
-                    Ontology-based Corner Case Scenario Simulation for
-                    Autonomous Driving
-                  </h3>
-                  <p class="project-subtitle">
-                    Supervised Bachelor Thesis • Stefani Guneshka • 2022
-                  </p>
-                </a>
-              </li>
 
               <li
                 class="project-item active"
@@ -3631,33 +3723,7 @@
         - #PUBLICATIONS - 2020
       -->
 
-              <li
-                class="project-item active"
-                data-filter-item
-                data-category="shared mobility"
-              >
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
 
-                  <img
-                    src="./assets/images/ba_torben.jpg"
-                    alt="AI generated cover image"
-                    loading="lazy"
-                    width="600px"
-                    height="451px"
-                  />
-                </figure>
-
-                <h3 class="project-title">
-                  Automated End-to-End Tests and Continuous Integration for the
-                  Cross-Plattform App of SAYM Mobility GmbH
-                </h3>
-                <p class="project-subtitle">
-                  Supervised Bachelor Thesis • Torben Flatemersch • 2020
-                </p>
-              </li>
 
               <!--
         - #PUBLICATIONS - 2019
@@ -3761,6 +3827,7 @@
                   (IKA) • 2016
                 </p>
               </li>
+
             </ul>
           </section>
         </article>
@@ -3769,7 +3836,7 @@
         - #OPEN-SOURCE
       -->
 
-        <article class="projects" data-page="projects">
+        <article class="projects" id="projects" data-page="projects">
           <header>
             <h2 class="h2 article-title">Projects</h2>
           </header>

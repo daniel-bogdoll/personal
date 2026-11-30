@@ -36,7 +36,7 @@ for (let i = 0; i < selectItems.length; i++) {
 }
 
 // filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
+const filterItems = document.querySelectorAll(".portfolio [data-filter-item]");
 
 const filterFunc = function (selectedValue) {
 
@@ -96,37 +96,47 @@ for (let i = 0; i < formInputs.length; i++) {
 
 
 
-// page navigation variables
+// Single-page section navigation
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
+const pages = document.querySelectorAll(".main-content > article");
 
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
+const setCurrentSection = function (sectionId) {
+  for (const link of navigationLinks) {
+    const isCurrent = link.hash === `#${sectionId}`;
+    link.classList.toggle("active", isCurrent);
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
+    if (isCurrent) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
     }
+  }
+};
 
+for (const link of navigationLinks) {
+  link.addEventListener("click", function () {
+    setCurrentSection(this.hash.slice(1));
   });
 }
 
-function toggleTheses() {
-  const thesesSection = document.getElementById('thesesSection');
-  const button = document.getElementById('thesesButton');
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visibleSections = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
-  if (!thesesSection.classList.contains('visible')) {
-    thesesSection.classList.add('visible');
-    button.innerHTML = 'Hide Theses ▲';
-  } else {
-    thesesSection.classList.remove('visible');
-    button.innerHTML = 'Show Theses ▼';
+      if (visibleSections.length > 0) {
+        setCurrentSection(visibleSections[0].target.id);
+      }
+    },
+    {
+      rootMargin: "-20% 0px -65% 0px",
+      threshold: [0, 0.25, 0.5, 0.75, 1],
+    },
+  );
+
+  for (const page of pages) {
+    sectionObserver.observe(page);
   }
 }
