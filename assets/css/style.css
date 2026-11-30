@@ -2497,29 +2497,55 @@ button:focus-visible {
 @media (min-width: 1024px) {
   .navbar {
     position: sticky;
-    top: 12px;
+    top: 60px;
     right: auto;
     bottom: auto;
     left: auto;
     width: fit-content;
     margin: 0 auto 16px 0;
-    border: 1px solid hsla(0, 0%, 100%, 0.08);
-    border-radius: 14px;
-    box-shadow: var(--shadow-1);
+    padding: 5px;
+    border: 1px solid hsla(0, 0%, 100%, 0.1);
+    border-radius: 999px;
+    background: hsla(240, 2%, 12%, 0.76);
+    box-shadow: 0 16px 40px hsla(0, 0%, 0%, 0.28),
+      inset 0 1px 0 hsla(0, 0%, 100%, 0.06);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    z-index: 5;
   }
 
   .navbar-list {
-    gap: 12px;
-    padding-inline: 8px;
+    gap: 4px;
+    padding-inline: 4px;
+  }
+
+  .navbar-link {
+    min-height: 42px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    transition: color var(--transition-1), background-color var(--transition-1);
+  }
+
+  .navbar-link::after {
+    display: none;
+  }
+
+  .navbar-link.active {
+    background: hsla(146, 63%, 37%, 0.16);
+  }
+
+  .navbar-link:hover,
+  .navbar-link:focus-visible {
+    background: hsla(0, 0%, 100%, 0.07);
   }
 }
 
 @media (min-width: 1250px) {
   .sidebar {
-    top: 12px;
+    top: 60px;
     align-self: flex-start;
     height: max-content;
-    max-height: calc(100vh - 24px);
+    max-height: calc(100vh - 72px);
     overflow-y: auto;
   }
 }
