@@ -656,7 +656,8 @@
 
               <li class="timeline-item">
                 <h4 class="h4 timeline-item-title">
-                  MSc &amp; BSc • Computational Engineering Science (CES)
+                  Master's &amp; Bachelor's • Computational Engineering Science
+                  (CES)
                 </h4>
 
                 <h5 class="h4 timeline-item-title">
@@ -675,68 +676,60 @@
                   focus was first on mechanical systems and shifted towards
                   machine learning and entrepreneurship later on.
                 </p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <ion-icon name="school-outline"></ion-icon>
-              </div>
-
-              <h3 class="h3">Theses</h3>
-            </div>
-
-            <ol class="timeline-list">
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Master Thesis</h4>
-                <h5 class="h5 timeline-item-title">
-                  <a
-                    href="https://www.time.rwth-aachen.de/cms/~dyqr/time/?lidx=1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >RWTH TIME</a
-                  >
-                </h5>
-                <span>2019</span>
-                <p class="timeline-text">
-                  Conception, Design and Implementation of a Web-based
-                  Multi-sided Ride-sharing Platform
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Bachelor Thesis</h4>
-                <h5 class="h5 timeline-item-title">
-                  <a
-                    href="https://www.ika.rwth-aachen.de/en/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >RWTH IKA</a
-                  >
-                </h5>
-                <span>2016</span>
-                <p class="timeline-text">
-                  Path Planning for Automated Valet Parking
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Project Thesis</h4>
-                <h5 class="h5 timeline-item-title">
-                  <a
-                    href="https://www.ipt.fraunhofer.de/en.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Fraunhofer IPT</a
-                  >
-                </h5>
-                <p class="timeline-text">
-                  Development, Construction and Realisation of a Laboratory
-                  Prototype for High Precision Wavefront Based Alignment of
-                  Micro-optical Systems
-                </p>
+                <button
+                  type="button"
+                  class="show-more-btn"
+                  data-theses-toggle
+                  aria-expanded="false"
+                >
+                  Show Theses ▼
+                </button>
+                <div
+                  class="nested-timeline"
+                  data-theses-content
+                  aria-hidden="true"
+                  inert
+                >
+                  <div>
+                    Master Thesis •
+                    <a
+                      href="https://www.time.rwth-aachen.de/cms/~dyqr/time/?lidx=1"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >RWTH TIME</a
+                    >
+                    • 2019<br />
+                    <strong>
+                      Conception, Design and Implementation of a Web-based
+                      Multi-sided Ride-sharing Platform
+                    </strong>
+                  </div>
+                  <div>
+                    Bachelor Thesis •
+                    <a
+                      href="https://www.ika.rwth-aachen.de/en/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >RWTH IKA</a
+                    >
+                    • 2016<br />
+                    <strong>Path Planning for Automated Valet Parking</strong>
+                  </div>
+                  <div>
+                    Project Thesis •
+                    <a
+                      href="https://www.ipt.fraunhofer.de/en.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Fraunhofer IPT</a
+                    ><br />
+                    <strong>
+                      Development, Construction and Realisation of a Laboratory
+                      Prototype for High Precision Wavefront Based Alignment of
+                      Micro-optical Systems
+                    </strong>
+                  </div>
+                </div>
               </li>
             </ol>
           </section>
@@ -2017,28 +2010,28 @@
                   data-filter-btn
                   data-filter-value="all"
                 >
-                  All Publications
+                  <span>All Publications</span>
                 </button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Anomaly Detection</button>
+                <button data-filter-btn><span>Anomaly Detection</span></button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Scenario Generation</button>
+                <button data-filter-btn><span>Scenario Generation</span></button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Scenario Handling</button>
+                <button data-filter-btn><span>Scenario Handling</span></button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Dataset Analysis</button>
+                <button data-filter-btn><span>Dataset Analysis</span></button>
               </li>
 
               <li class="filter-item">
-                <button data-filter-btn>Shared Mobility</button>
+                <button data-filter-btn><span>Shared Mobility</span></button>
               </li>
             </ul>
 
@@ -3447,19 +3440,19 @@
             <ul class="filter-list">
               <li class="filter-item">
                 <button class="active" data-filter-btn data-filter-value="all">
-                  All Students
+                  <span>All Students</span>
                 </button>
               </li>
 
               <li class="filter-item">
                 <button data-filter-btn data-filter-value="b.sc. theses">
-                  B.Sc. Theses
+                  <span>Bachelor Theses</span>
                 </button>
               </li>
 
               <li class="filter-item">
                 <button data-filter-btn data-filter-value="m.sc. theses">
-                  M.Sc. Theses
+                  <span>Master Theses</span>
                 </button>
               </li>
             </ul>
@@ -3484,13 +3477,13 @@
 
                 <li class="select-item">
                   <button data-select-item data-filter-value="b.sc. theses">
-                    B.Sc. Theses
+                    Bachelor Theses
                   </button>
                 </li>
 
                 <li class="select-item">
                   <button data-select-item data-filter-value="m.sc. theses">
-                    M.Sc. Theses
+                    Master Theses
                   </button>
                 </li>
               </ul>
