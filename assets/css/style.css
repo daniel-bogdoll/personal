@@ -179,22 +179,6 @@ body {
 }
 
 
-.show-more-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  margin: 5px 0px;
-  transition: color 0.25s ease;
-  color: var(--light-gray);
-  font-weight: var(--fw-300);
-  line-height: 1.6;
-}
-
-.show-more-btn:hover {
-  color: var(--vegas-gold);
-}
-
-
 /*-----------------------------------*\
   #REUSED STYLE
 \*-----------------------------------*/
@@ -245,22 +229,7 @@ article {
 }
 
 article {
-  display: none;
-}
-
-article.active {
   display: block;
-  animation: fade 0.5s ease backwards;
-}
-
-@keyframes fade {
-  0% {
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 1;
-  }
 }
 
 .h2,
@@ -1009,38 +978,6 @@ main {
   color: var(--light-gray);
   font-weight: var(--fw-300);
   line-height: 1.6;
-}
-
-/* Nested timeline styles */
-.nested-timeline {
-  margin-top: 10px;
-  padding-left: 0px;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out;
-}
-
-.nested-timeline.visible {
-  max-height: 500px; /* Adjust this value based on your content */
-  opacity: 1;
-}
-
-.nested-timeline div {
-  margin-bottom: 10px; /* Consistent spacing between items */
-  font-size: var(--fs-6); /* Use the same font size as the timeline-list */
-  font-weight: var(--fw-300); /* Use the same font weight as the timeline-text */
-  line-height: 1.6; /* Match the line height with timeline-text */
-  color: var(--light-gray); /* Align with title or highlighted text style */
-}
-
-.nested-timeline strong {
-  font-weight: var(--fw-400); /* Use consistent font weight */
-  color: var(--white-2); /* Use the same color as headings */
-}
-
-.nested-timeline a {
-  display: inline; /* Ensure links do not cause line breaks */
 }
 
 /**
@@ -2346,4 +2283,147 @@ ion-icon {
     max-width: 700px;
   }
 
+}
+
+
+/*-----------------------------------*\
+  #SINGLE-PAGE REFINEMENTS
+\*-----------------------------------*/
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  line-height: 1.65;
+}
+
+.main-content > article {
+  min-height: 0;
+  margin-block: 18px;
+  scroll-margin-top: 5rem;
+}
+
+.article-title {
+  letter-spacing: -0.035em;
+}
+
+.about-text {
+  max-width: 68ch;
+}
+
+.navbar {
+  background: hsla(240, 1%, 17%, 0.92);
+  border-color: hsla(0, 0%, 100%, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.navbar-list {
+  flex-wrap: nowrap;
+}
+
+.navbar-link {
+  position: relative;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+}
+
+.navbar-link::after {
+  position: absolute;
+  right: 7px;
+  bottom: 10px;
+  left: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange-yellow-crayola);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-1);
+}
+
+.navbar-link.active::after,
+.navbar-link:hover::after,
+.navbar-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.navbar-link:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .navbar {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .navbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar-list {
+    justify-content: flex-start;
+    width: max-content;
+    min-width: 100%;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .navbar-link {
+    padding-inline: 4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar {
+    position: sticky;
+    top: 12px;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: fit-content;
+    margin: 0 0 16px auto;
+    border: 1px solid hsla(0, 0%, 100%, 0.08);
+    border-radius: 14px;
+    box-shadow: var(--shadow-1);
+  }
+
+  .navbar-list {
+    gap: 12px;
+    padding-inline: 8px;
+  }
+}
+
+@media (min-width: 1250px) {
+  .sidebar {
+    top: 12px;
+    align-self: flex-start;
+    height: max-content;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
